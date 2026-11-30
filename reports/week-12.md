@@ -14,18 +14,15 @@
 
 ## Important Commits
 
-
+- Commit hash: 24b3e76
 - Description: Add fictional shops dataset for ShopBuddy
-- Files added:
-  - `data/shops.json`
+- Link: https://github.com/ademaabai-glitch/css4007-ai-agents-final/commit/24b3e76
+- Files added: `data/shops.json`
 
-
+- Commit hash: f861d4b
 - Description: Add search_products and check_stock tools with validation and tests
-- Files added or changed:
-  - `src/data_store.py`
-  - `src/tools.py`
-  - `tests/test_tools.py`
-  - `tests/test_llm.py`
+- Link: https://github.com/ademaabai-glitch/css4007-ai-agents-final/commit/f861d4b
+- Files added or changed: `src/data_store.py`, `src/tools.py`, `tests/test_tools.py`, `tests/test_llm.py`
 
 ## Current Functionality
 
