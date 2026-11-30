@@ -8,9 +8,10 @@ Chose the project topic (ShopBuddy, a shopping assistant for local shops) and wr
 
 ## Important Commits
 
-- Commit hash: [fill in after commit]
+- Commit hash: b911962
 - Description: Add project proposal
-- Link: [fill in]
+- Link: https://github.com/ademaabai-glitch/css4007-ai-agents-final/commit/b911962
+
 
 ## Current Functionality
 
