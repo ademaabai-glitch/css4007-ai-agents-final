@@ -12,7 +12,6 @@ Chose the project topic (ShopBuddy, a shopping assistant for local shops) and wr
 - Description: Add project proposal
 - Link: https://github.com/ademaabai-glitch/css4007-ai-agents-final/commit/b911962
 
-
 ## Current Functionality
 
 No application code yet. The design is planned (4 tools plus a memory tool, LangGraph loop).
