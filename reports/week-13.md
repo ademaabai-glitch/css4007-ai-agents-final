@@ -19,13 +19,17 @@
 
 ## Important Commits
 
-- Commit hash: 5dbe80a
+- Commit hash: 0af8761
 - Description: Fix plural search; add estimate_delivery and create_order_draft with tests
-- Link: https://github.com/ademaabai-glitch/css4007-ai-agents-final/commit/5dbe80a
+- Link: https://github.com/ademaabai-glitch/css4007-ai-agents-final/commit/0af8761
 
-- Commit hash: cafe6af
+- Commit hash: a35fb34
 - Description: Add tool registry with permission policy, agent loop with round limit, terminal chat and tests
-- Link: https://github.com/ademaabai-glitch/css4007-ai-agents-final/commit/cafe6af
+- Link: https://github.com/ademaabai-glitch/css4007-ai-agents-final/commit/a35fb34
+
+- Commit hash: 2feedb7
+- Description: Add Week 13 report and real-model test evidence (transcripts and order draft)
+- Link: https://github.com/ademaabai-glitch/css4007-ai-agents-final/commit/2feedb7
 
 ## Current Functionality
 
