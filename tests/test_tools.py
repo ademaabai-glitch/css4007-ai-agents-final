@@ -51,6 +51,13 @@ def test_search_does_not_crash_on_strange_text():
     assert "error" not in search_products("'; DROP TABLE products; -- " * 20)
 
 
+def test_search_plural_words_week13_fix():
+    # Week 12 bug: "dress" became "dres" and "dresses" became "dresse", so plurals found nothing.
+    assert search_products("dresses")["count"] > 0
+    assert search_products("peonies")["count"] > 0
+    assert search_products("sunglasses")["count"] > 0
+
+
 def test_stock_in_stock_low_and_out():
     assert check_stock("SHOP-FL1", "F1-103")["status"] == "in_stock"
     assert check_stock("SHOP-FL1", "F1-104")["status"] == "low_stock"
