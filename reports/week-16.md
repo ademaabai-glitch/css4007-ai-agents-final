@@ -37,6 +37,3 @@ All work below was done on **18 December 2026**. There were no commits in the We
 
 - Week 17: final README, final report, demo and paper presentation.
 
-## AI Assistance
-
-TODO: write which parts an AI assistant helped with (code, tests, reports) and what you checked yourself.
