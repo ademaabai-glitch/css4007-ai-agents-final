@@ -237,3 +237,21 @@ def test_system_prompt_has_rules_found_by_the_first_real_model_run():
     assert "do not translate or shorten them" in text                # 'Red roses bouquet' became 'Red bouquet'
     assert "never write 'from the same shop'" in text                # contradictory answer for two different shops
     assert "call estimate_delivery for the shop" in text             # empty search with a district hid the real reason
+
+
+def test_language_is_detected_by_the_program_and_reminded_to_the_model():
+    from agent import language_reminder, run_turn
+    assert "English" in language_reminder("Show me red roses").content
+    assert "Russian" in language_reminder("Покажи красные розы").content
+    assert "Kazakh" in language_reminder("Қызыл раушан керек").content
+    seen = []
+
+    class Spy:
+        def invoke(self, messages):
+            seen.append(messages[-1].content)
+            from langchain_core.messages import AIMessage
+            return AIMessage(content="ok")
+
+    result = run_turn(Spy(), [], "Show me red roses")
+    assert "English" in seen[0]
+    assert all("Reminder: the user's latest message" not in str(m.content) for m in result["messages"])   # not saved

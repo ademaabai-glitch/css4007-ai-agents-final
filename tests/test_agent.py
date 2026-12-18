@@ -86,7 +86,7 @@ def test_model_chosen_tool_is_executed_and_result_returned_to_model():
     result = tool_results(r["messages"])[0]
     assert result["count"] > 0 and all(x["price_kzt"] <= 15000 for x in result["results"])
     # the second model call really received the tool result
-    assert isinstance(llm.received[1][-1], ToolMessage)
+    assert isinstance(llm.received[1][-2], ToolMessage)      # the last message is the language reminder
 
 
 def test_two_tools_in_one_reply_both_get_answers():

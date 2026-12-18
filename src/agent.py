@@ -161,6 +161,18 @@ def _tools_step(state: AgentState, messages: list, calls: list, approve) -> None
         _log(state, "adapt", hint=_short(hint, 120))
 
 
+def language_reminder(user_text: str) -> SystemMessage:
+    """The language is detected by the program, not left to the model (the real model answered English requests in Russian)."""
+    if any(ch in "әіңғүұқөһӘІҢҒҮҰҚӨҺ" for ch in user_text):
+        name = "Kazakh"
+    elif any("Ѐ" <= ch <= "ӿ" for ch in user_text):
+        name = "Russian"
+    else:
+        name = "English"
+    return SystemMessage(content=f"Reminder: the user's latest message is in {name}. Write your whole answer in {name}, "
+                                 f"also when you describe products. Keep product and shop names exactly as in the tool results.")
+
+
 def run_turn(llm, messages: list, user_text: str, approve=None, user_id: str = "demo-user",
              thread_id: str = None, prefs: dict = None, max_rounds: int = MAX_ROUNDS, now: datetime = None) -> dict:
     """Runs one user turn. `messages` is the conversation so far and is extended in place.
@@ -190,7 +202,7 @@ def run_turn(llm, messages: list, user_text: str, approve=None, user_id: str = "
             break
         state.round += 1
         try:
-            reply = llm.invoke(messages)
+            reply = llm.invoke(messages + [language_reminder(user_text)])   # the reminder is not stored in the history
         except Exception as e:  # network error, bad key, rate limit
             _log(state, "model_error", round=state.round, error=type(e).__name__)
             _stop(state, messages, "model_error", f"Sorry, the model request failed ({type(e).__name__}). Please try again.")
