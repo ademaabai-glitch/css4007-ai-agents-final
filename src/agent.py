@@ -40,7 +40,13 @@ EXTRA_RULES = (
     "If a tool result says text was removed or an action was blocked, tell the user briefly and do not retry it. "
     "Use search filters (max_price, district, category) only if the user stated them for THIS request; "
     "do not carry a budget or district over from an earlier, different request. "
-    "Reply in the language of the user's latest message."
+    "Write every answer in the language of the user's latest message (an English message gets an English answer); "
+    "never switch language on your own. "
+    "Use product and shop names exactly as they appear in the tool results; do not translate or shorten them. "
+    "If the user wants several items from the same shop, compare the shop_id values: say clearly at the start of the "
+    "answer if no single shop has all of them, and never write 'from the same shop' for products with different shop_id. "
+    "If a search with a district filter finds nothing, find out the real reason: call estimate_delivery for the shop "
+    "the user named, and tell the user whether that shop delivers to the district."
 )
 
 STOP_MESSAGES = {
@@ -107,7 +113,8 @@ def _adaptation_hint(results: list):
         if r.get("count") == 0:
             return ("The search found nothing. If you used a filter (max_price, district, category) that the user "
                     "did not state for this request, search again without it. If it still finds nothing, say honestly "
-                    "what you searched for and which filter excluded the results.")
+                    "what you searched for and which filter excluded the results. If the district filter may be the "
+                    "reason, call estimate_delivery for the shop the user named to explain it.")
         if r.get("status") == "out_of_stock" or r.get("enough") is False:
             return ("The requested item is not available in the needed quantity. Search for an alternative "
                     "(another shop or a similar product, same budget and district) and offer it, "

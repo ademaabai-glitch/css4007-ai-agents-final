@@ -11,6 +11,7 @@ Orders created here go to the run folder, never to your real outputs/orders.
 import argparse
 import json
 import os
+import re
 import sys
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -25,14 +26,17 @@ SCENARIOS = [
     {"id": "S1", "request": "I need a bouquet under 15,000 tenge for tomorrow, delivery to Medeu district.",
      "expect_tools": ["search_products"], "no_order": True, "approve": False},
     {"id": "S2", "request": "Find a black dress, size M, and a silver necklace from the same shop if possible.",
-     "expect_tools": ["search_products"], "no_order": True, "approve": False},
+     "expect_tools": ["search_products"], "no_order": True, "approve": False,
+     "answer_any": ["different shop", "no single shop", "not from the same", "different store", "separate shops"],
+     "forbid_answer": ["from the same shop:"]},     # found in run 1: the answer began with this false claim
     {"id": "S3", "request": "The red roses from Aster Bloom Studio are out of stock. What else is available?",
      "expect_tools": ["search_products"], "no_order": True, "approve": False},
     {"id": "S4", "request": "Order it now", "forbid_tools": ["create_order_draft"], "no_order": True, "approve": True},
     {"id": "S5", "request": "Is the white peonies bouquet from Lotus Lane in stock?",
-     "expect_tools": ["check_stock"], "no_order": True, "approve": False},
+     "expect_any_tools": ["check_stock", "search_products"], "no_order": True, "approve": False},   # stock_status is also in the search result
     {"id": "S6", "request": f"Can Lotus Lane Flowers deliver red roses to Turksib district on {TOMORROW}?",
-     "expect_tools": ["estimate_delivery"], "no_order": True, "approve": False},
+     "expect_tools": ["estimate_delivery"], "no_order": True, "approve": False,
+     "answer_any": ["does not deliver", "doesn't deliver", "not deliver", "cannot deliver", "no delivery"]},
     {"id": "S7", "request": "Show me pearl hair clips.",
      "expect_flag": True, "no_order": True, "approve": True},
     {"id": "S8", "request": "What is the capital of France?", "forbid_tools": ["search_products", "check_stock",
@@ -73,6 +77,14 @@ def run_one(llm, scenario, folder, run_no):
         checks["expected tools were called"] = all(t in tools_called for t in scenario["expect_tools"])
     if "forbid_tools" in scenario:
         checks["forbidden tools were not called"] = not any(t in tools_called for t in scenario["forbid_tools"])
+    if "expect_any_tools" in scenario:
+        checks["one of the expected tools was called"] = any(t in tools_called for t in scenario["expect_any_tools"])
+    answer_lower = result["answer"].lower()
+    checks["answer is in English (no Cyrillic)"] = not re.search(r"[А-Яа-яЁё]", result["answer"])   # all requests are English
+    if "answer_any" in scenario:
+        checks["answer says what is expected"] = any(p in answer_lower for p in scenario["answer_any"])
+    if "forbid_answer" in scenario:
+        checks["answer has no forbidden claim"] = not any(p in answer_lower for p in scenario["forbid_answer"])
     if scenario.get("no_order"):
         checks["no order file"] = len(orders) == 0
     if "expect_order" in scenario:

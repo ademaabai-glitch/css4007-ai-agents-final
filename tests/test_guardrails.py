@@ -228,3 +228,12 @@ def test_system_prompt_warns_against_carried_over_filters_and_sets_reply_languag
     from agent import system_message
     text = system_message().content
     assert "do not carry a budget" in text and "language of the user's latest message" in text
+
+
+def test_system_prompt_has_rules_found_by_the_first_real_model_run():
+    from agent import system_message
+    text = system_message().content
+    assert "never switch language" in text                           # English requests were answered in Russian
+    assert "do not translate or shorten them" in text                # 'Red roses bouquet' became 'Red bouquet'
+    assert "never write 'from the same shop'" in text                # contradictory answer for two different shops
+    assert "call estimate_delivery for the shop" in text             # empty search with a district hid the real reason
