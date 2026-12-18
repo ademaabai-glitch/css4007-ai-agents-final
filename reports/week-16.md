@@ -13,7 +13,7 @@ All work below was done on **18 December 2026**. There were no commits in the We
 
 ## Important Commits
 
-- Commit hash: a064d0c
+- Commit hash: 9a16fbd
 - Description: Prompt rules for language, names, same-shop claims and empty searches; stricter scenario checks
 - Link: https://github.com/ademaabai-glitch/css4007-ai-agents-final/commit/a064d0c
 
