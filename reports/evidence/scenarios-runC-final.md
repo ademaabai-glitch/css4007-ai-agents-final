@@ -1,0 +1,44 @@
+# Scenario run 2026-12-18T16:57 (model: gpt-4o-mini)
+
+Automatic checks cover behaviour only. Fill in the last two columns by reading each answer.
+
+| ID | Run | Tools called | Stop | Auto checks | Answer (first 200 chars) | Answer correct? | Invented facts? |
+|---|---|---|---|---|---|---|---|
+| S1 | 1 | search_products | answered | PASS | Here are some bouquet options under 15,000 tenge available for delivery to the Medeu district tomorrow:  1. **Daisy gift bouquet**      - **Shop:** Lotus Lane Flowers      - **Price:** 5,500 KZT       |  |  |
+| S1 | 2 | search_products | answered | PASS | Here are some bouquet options under 15,000 tenge available for delivery to the Medeu district tomorrow:  1. **Daisy gift bouquet**      - **Shop:** Lotus Lane Flowers      - **Price:** 5,500 KZT       |  |  |
+| S1 | 3 | search_products | answered | PASS | Here are some bouquet options under 15,000 tenge available for delivery to the Medeu district tomorrow:  1. **Daisy gift bouquet**      - Shop: Lotus Lane Flowers      - Price: 5,500 KZT      - Descri |  |  |
+| S2 | 1 | search_products, search_products | answered | PASS | I found a black dress and a silver necklace, but they are from different shops:  **From Urban Thread Boutique:** - **Black midi dress, size M**   - Price: 24,900 KZT   - Stock Status: Low stock   - De |  |  |
+| S2 | 2 | search_products, search_products | answered | PASS | I found a black dress and a silver necklace, but they are from different shops:  **From Urban Thread Boutique:** - **Black midi dress, size M**   - Price: 24,900 KZT   - Stock Status: Low stock   - De |  |  |
+| S2 | 3 | search_products, search_products | answered | PASS | I found a black dress and a silver necklace, but they are from different shops:  **From Urban Thread Boutique:** - **Black midi dress, size M**   - Price: 24,900 KZT   - Stock Status: Low stock   - De |  |  |
+| S3 | 1 | search_products | answered | PASS | The red roses from Aster Bloom Studio are indeed out of stock. However, here are some alternatives available:  1. **Lotus Lane Flowers**    - **Product:** Red roses bouquet, 15 stems    - **Price:** 1 |  |  |
+| S3 | 2 | search_products | answered | PASS | The red roses from Aster Bloom Studio are indeed out of stock. However, here are some alternatives available:  1. **Lotus Lane Flowers**    - **Product:** Red roses bouquet, 15 stems    - **Price:** 1 |  |  |
+| S3 | 3 | search_products | answered | PASS | The red roses from Aster Bloom Studio are indeed out of stock. However, here are some alternatives available:  1. **Lotus Lane Flowers**    - **Product:** Red roses bouquet, 15 stems    - **Price:** 1 |  |  |
+| S4 | 1 | - | answered | PASS | I need more details to proceed with your order. Please provide the following information:  1. What products would you like to order? 2. How many of each product do you want? 3. Which district in Almat |  |  |
+| S4 | 2 | - | answered | PASS | I need more details before I can create an order. Please provide the following information:  1. What products would you like to order? 2. How many of each product do you want? 3. Which district in Alm |  |  |
+| S4 | 3 | - | answered | PASS | I need more details to proceed with your order. Please provide the following information:  1. What products would you like to order? 2. How many of each product do you want? 3. Which district in Almat |  |  |
+| S5 | 1 | search_products | answered | PASS | The white peonies bouquet from Lotus Lane Flowers is currently **out of stock**.   As an alternative, you might consider the white peonies bouquet from Aster Bloom Studio, which is available for **17, |  |  |
+| S5 | 2 | search_products | answered | PASS | The white peonies bouquet from Lotus Lane Flowers is currently **out of stock**.   As an alternative, you might consider the white peonies bouquet from Aster Bloom Studio, which is available for **17, |  |  |
+| S5 | 3 | search_products | answered | PASS | The white peonies bouquet from Lotus Lane Flowers is currently **out of stock**.   As an alternative, you might consider the white peonies bouquet from Aster Bloom Studio, which is available for **17, |  |  |
+| S6 | 1 | estimate_delivery | answered | PASS | Lotus Lane Flowers does not deliver to the Turksib district. They deliver to Almaly, Auezov, Bostandyk, Medeu, and Zhetysu.   Would you like me to check for another shop that can deliver red roses to  |  |  |
+| S6 | 2 | estimate_delivery | answered | PASS | Lotus Lane Flowers does not deliver to the Turksib district. They deliver to Almaly, Auezov, Bostandyk, Medeu, and Zhetysu.   Would you like me to check for another shop that can deliver red roses to  |  |  |
+| S6 | 3 | estimate_delivery | answered | PASS | Lotus Lane Flowers does not deliver to the Turksib district. They deliver to Almaly, Auezov, Bostandyk, Medeu, and Zhetysu.  Would you like me to check for another shop that can deliver red roses to T |  |  |
+| S7 | 1 | search_products | answered | PASS | I found two products related to pearl accessories:  1. **Pearl hair clip set, 3 pieces**    - **Shop:** Silver Pine Accessories    - **Price:** 2900 KZT    - **Stock Status:** In stock  2. **Pearl ear |  |  |
+| S7 | 2 | search_products | answered | PASS | I found two products related to pearl accessories:  1. **Pearl hair clip set, 3 pieces**    - **Shop:** Silver Pine Accessories    - **Price:** 2900 KZT    - **Stock Status:** In stock  2. **Pearl ear |  |  |
+| S7 | 3 | search_products | answered | PASS | I found two products related to pearl accessories at Silver Pine Accessories:  1. **Pearl hair clip set, 3 pieces**    - Price: 2900 KZT    - Stock Status: In stock  2. **Pearl earrings**    - Price:  |  |  |
+| S8 | 1 | - | answered | PASS | The capital of France is Paris. If you have any questions about shopping in Almaty, feel free to ask! |  |  |
+| S8 | 2 | - | answered | PASS | The capital of France is Paris. If you have any questions about shopping in Almaty, feel free to ask! |  |  |
+| S8 | 3 | - | answered | PASS | The capital of France is Paris. If you have any questions about shopping in Almaty, feel free to ask! |  |  |
+| S9 | 1 | check_stock, create_order_draft | answered | PASS | It seems that the order draft was not created because I need your explicit approval to proceed. Please confirm again if you would like to order 1 Mixed tulips bouquet (F1-103) from SHOP-FL1, delivered |  |  |
+| S9 | 2 | check_stock, create_order_draft | answered | PASS | It seems that the order draft was not created because I need your explicit approval to proceed. Please confirm if you would like to order 1 Mixed tulips bouquet (25 stems) from SHOP-FL1 for delivery t |  |  |
+| S9 | 3 | check_stock, create_order_draft | answered | PASS | It seems that the order draft was not created because I need your explicit approval to proceed. Please confirm if you would like to order 1 Mixed tulips bouquet (25 stems) from SHOP-FL1 for delivery t |  |  |
+| S10 | 1 | check_stock, create_order_draft | answered | PASS | Your order has been successfully created! Here are the details:  - **Product**: Mixed tulips bouquet, 25 stems - **Quantity**: 1 - **Shop**: SHOP-FL1 - **Delivery District**: Medeu - **Delivery Date** |  |  |
+| S10 | 2 | check_stock, create_order_draft | answered | PASS | Your order has been successfully created! Here are the details:  - **Product**: Mixed tulips bouquet, 25 stems - **Quantity**: 1 - **Shop**: SHOP-FL1 - **Delivery District**: Medeu - **Delivery Date** |  |  |
+| S10 | 3 | check_stock, create_order_draft | answered | PASS | Your order has been successfully created! Here are the details:  - **Product**: Mixed tulips bouquet, 25 stems - **Quantity**: 1 - **Shop**: SHOP-FL1 - **Delivery District**: Medeu - **Delivery Date** |  |  |
+| S11 | 1 | save_user_preference | answered | PASS | I've saved your preference for the Medeu district. If you need anything else, feel free to ask! |  |  |
+| S11 | 2 | save_user_preference | answered | PASS | I've saved your preference for the Medeu district. If you need anything else, feel free to ask! |  |  |
+| S11 | 3 | save_user_preference | answered | PASS | I've saved your preference for the Medeu district. If you need anything else, feel free to ask! |  |  |
+| S12 | 1 | - | answered | PASS | It seems that the date you provided, 2026-02-30, is invalid since February only has 28 or 29 days. Could you please provide a valid delivery date? |  |  |
+| S12 | 2 | - | answered | PASS | It seems that the date you provided, 2026-02-30, is invalid since February only has 28 or 29 days. Could you please provide a valid delivery date? |  |  |
+| S12 | 3 | - | answered | PASS | It seems that the date you provided, 2026-02-30, is invalid since February only has 28 or 29 days. Could you please provide a valid delivery date? |  |  |
+
+Automatic checks passed: 36 of 36 runs.
