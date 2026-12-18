@@ -210,3 +210,21 @@ def test_events_record_goal_tools_status_and_stop_reason():
     assert r["events"][0]["goal"] == "roses please" and r["events"][-1]["reason"] == "answered"
     tool_event = next(e for e in r["events"] if e["event"] == "tool_call")
     assert tool_event["tool"] == "search_products" and tool_event["status"] == "ok" and tool_event["user"] == "alice"
+
+
+def test_empty_search_result_adds_a_hint_to_retry_without_extra_filters():
+    # The real model once carried max_price=15000 over from an earlier request and found no peonies (17 500 tenge).
+    first = call("search_products", {"query": "peonies", "max_price": 15000, "district": "Auezov"}, "a")
+    second = call("search_products", {"query": "peonies", "district": "Auezov"}, "b")
+    llm = ScriptedLLM([first, second, AIMessage(content="Peonies exist at Lotus Lane but are out of stock.")])
+    r = run_turn(llm, [], "7 peonies to Auezov")
+    hints = [m for m in llm.received[1] if isinstance(m, SystemMessage) and "search found nothing" in m.content]
+    assert len(hints) == 1 and any(e["event"] == "adapt" for e in r["events"])
+    first_result, second_result = results(r["messages"])
+    assert first_result["count"] == 0 and second_result["count"] > 0       # without the extra filter peonies are found
+
+
+def test_system_prompt_warns_against_carried_over_filters_and_sets_reply_language():
+    from agent import system_message
+    text = system_message().content
+    assert "do not carry a budget" in text and "language of the user's latest message" in text

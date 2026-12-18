@@ -37,7 +37,10 @@ LOG_TEXT = 300            # logs keep short summaries only
 EXTRA_RULES = (
     " Extra rules: save a preference with save_user_preference only when the user clearly states it about themselves. "
     "Say that an order draft was created only if the tool result has created=true and verified=true. "
-    "If a tool result says text was removed or an action was blocked, tell the user briefly and do not retry it."
+    "If a tool result says text was removed or an action was blocked, tell the user briefly and do not retry it. "
+    "Use search filters (max_price, district, category) only if the user stated them for THIS request; "
+    "do not carry a budget or district over from an earlier, different request. "
+    "Reply in the language of the user's latest message."
 )
 
 STOP_MESSAGES = {
@@ -101,6 +104,10 @@ def _stop(state: AgentState, messages: list, reason: str, answer: str, add_messa
 def _adaptation_hint(results: list):
     """Conditional decision made by the program: something is unavailable -> tell the model to look for an alternative."""
     for r in results:
+        if r.get("count") == 0:
+            return ("The search found nothing. If you used a filter (max_price, district, category) that the user "
+                    "did not state for this request, search again without it. If it still finds nothing, say honestly "
+                    "what you searched for and which filter excluded the results.")
         if r.get("status") == "out_of_stock" or r.get("enough") is False:
             return ("The requested item is not available in the needed quantity. Search for an alternative "
                     "(another shop or a similar product, same budget and district) and offer it, "
