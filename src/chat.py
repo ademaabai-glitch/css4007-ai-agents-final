@@ -1,11 +1,13 @@
 """Terminal chat with the ShopBuddy agent.
 
-Run:  python src/chat.py
-Type 'exit' to quit. The conversation is kept only while the program runs (saving comes in Week 14).
+Run:  python3 src/chat.py --user alice --thread chat1
+The same --thread continues the same conversation after a restart. Preferences are saved per --user.
+Every step is written to outputs/logs/<date>.jsonl. Type 'exit' to quit.
 """
+import argparse
 import json
 
-from agent import make_agent_llm, run_turn
+from agent import chat_turn, make_agent_llm
 
 
 def ask_user_approval(tool_name: str, args: dict) -> bool:
@@ -18,9 +20,12 @@ def ask_user_approval(tool_name: str, args: dict) -> bool:
 
 
 def main():
+    parser = argparse.ArgumentParser(description="ShopBuddy terminal chat")
+    parser.add_argument("--user", default="demo-user", help="user id: letters, digits, - and _")
+    parser.add_argument("--thread", default="main", help="conversation id")
+    args = parser.parse_args()
     llm = make_agent_llm()
-    messages = []
-    print("ShopBuddy (fictional shops). Type 'exit' to quit.")
+    print(f"ShopBuddy (fictional shops). user={args.user} thread={args.thread}. Type 'exit' to quit.")
     while True:
         try:
             text = input("\nYou: ")
@@ -28,7 +33,7 @@ def main():
             break
         if text.strip().lower() in {"exit", "quit"}:
             break
-        result = run_turn(llm, messages, text, approve=ask_user_approval)
+        result = chat_turn(llm, text, user_id=args.user, thread_id=args.thread, approve=ask_user_approval)
         for step in result["trace"]:
             print(f"  [tool] {step['tool']}({json.dumps(step['args'], ensure_ascii=False)}) -> {step['result']}")
         print(f"\nShopBuddy: {result['answer']}")
