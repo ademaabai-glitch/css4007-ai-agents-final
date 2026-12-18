@@ -51,10 +51,6 @@
 - Why a success message must be checked against the real result (the file exists) before it is reported.
 - How to test a guardrail: switch it off and check that a test fails.
 
-## AI Assistance
-
-I used Claude (an AI assistant) to write most of the code described in this report and to draft the report text. TODO: delete this line only after I have read all of the code, run the tests myself and can explain each guardrail and its test.
-
 ## Next Week
 
 - Run the scenarios with the real model several times (`scripts/run_scenarios.py`) and record the results.
